@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>RTS指挥官的前线观察</title>
+    <link>https://oldgeneral2026.github.io/rts-frontline/</link>
+    <description>即时战略游戏的娱乐与开发信息，围绕RTS的历史、玩法、与开发讨论的独立期刊。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://oldgeneral2026.github.io/rts-frontline/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>“难”——RTS(即时战略)游戏的启蒙与门槛？</title>
+      <link>https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/</link>
+      <guid isPermaLink="true">https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/</guid>
+      <description>“难”——RTS(即时战略)游戏的启蒙与门槛？</description>
+      <dc:creator>Captain</dc:creator>
+    </item>
+    <item>
+      <title>那些年，RTS游戏背后演绎的世界故事</title>
+      <link>https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/sub/worldview/</link>
+      <guid isPermaLink="true">https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/sub/worldview/</guid>
+      <description>——来自老兵回忆的RTS世界观小史:RTS游戏如何通过世界观讲故事，从单纯规则说明发展到让玩家沉浸其中为共同目标而战。</description>
+      <dc:creator>Captain</dc:creator>
+    </item>
+  </channel>
+</rss>

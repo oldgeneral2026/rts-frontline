@@ -1,0 +1,54 @@
+{
+  "schema_version": "agent-catalog-v1",
+  "generated_at": "2026-12-21T10:19:12+00:00",
+  "publication_id": "pub-frontline",
+  "title": "RTS指挥官的前线观察",
+  "base_url": "https://oldgeneral2026.github.io/rts-frontline/",
+  "feed_url": "https://oldgeneral2026.github.io/rts-frontline/feed.xml",
+  "sitemap_url": "https://oldgeneral2026.github.io/rts-frontline/sitemap.xml",
+  "llms_txt_url": "https://oldgeneral2026.github.io/rts-frontline/llms.txt",
+  "profile_url": "https://oldgeneral2026.github.io/rts-frontline/agent/profile.json",
+  "issues": [
+    {
+      "issue_id": "issue-001",
+      "issue_number": 1,
+      "title": "“难”——RTS(即时战略)游戏的启蒙与门槛？",
+      "url": "https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/",
+      "json_url": "https://oldgeneral2026.github.io/rts-frontline/agent/issues/issue-001.json",
+      "published_at": null,
+      "summary": "本期探讨RTS游戏“难度门槛”的双重视角，揭示游戏深度与玩家体验之间的矛盾",
+      "key_points": [
+        "1. 老兵认为多线管理、危机应对带来的紧张刺激与胜利喜悦是RTS的核心乐趣",
+        "2. 新兵指出现代生活压力大、移动端体验差，难以承受高门槛，向往黄金时代的社交氛围"
+      ],
+      "tags": [
+        "玩法谱系",
+        "RTS"
+      ],
+      "column_line": "player_main",
+      "main_track": "gameplay_lineage",
+      "section_count": 3,
+      "subpage_count": 1,
+      "subpages": [
+        {
+          "sub_id": "worldview",
+          "order": 1,
+          "column_label": "子线 · 世界观渊源",
+          "title": "那些年，RTS游戏背后演绎的世界故事",
+          "summary": "——来自老兵回忆的RTS世界观小史:RTS游戏如何通过世界观讲故事，从单纯规则说明发展到让玩家沉浸其中为共同目标而战。",
+          "key_points": [
+            "1. 从《沙丘2》的香料争夺到《星际争霸》的三族恩怨，RTS游戏的世界观设计不断进化，让玩家明白自己在地图上争夺的到底是什么",
+            "2. 最适合RTS的世界观不仅是故事包装，更是游戏规则说明书和作战目标交代，让玩家沉浸其中，为了那个目标而战。"
+          ],
+          "tags": [
+            "玩法谱系",
+            "RTS",
+            "世界观"
+          ],
+          "url": "https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/sub/worldview/",
+          "json_url": "https://oldgeneral2026.github.io/rts-frontline/agent/subpages/issue-001--worldview.json"
+        }
+      ]
+    }
+  ]
+}

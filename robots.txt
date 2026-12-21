@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oldgeneral2026.github.io/rts-frontline/sitemap.xml

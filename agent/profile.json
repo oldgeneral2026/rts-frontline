@@ -1,0 +1,40 @@
+{
+  "schema_version": "agent-profile-v1",
+  "generated_at": "2026-12-21T10:19:12+00:00",
+  "publication_id": "pub-frontline",
+  "title": "RTS指挥官的前线观察",
+  "subtitle": "RTS游戏主题讨论期刊",
+  "matrix_role": "main",
+  "publication_type": "main_journal",
+  "publisher": "OldGeneral Game studio",
+  "columns": [
+    "老兵俱乐部",
+    "兵工厂观察",
+    "工程师通讯",
+    "社区观察员"
+  ],
+  "source_entity": {
+    "source_entity_id": "src-frontline-editorial",
+    "display_name": "OldGeneral Game studio_RTS指挥官前线观察编辑部",
+    "copyright_holder": "OldGeneral Game studio"
+  },
+  "independence_note": "老兵俱乐部、兵工厂观察、工程师通讯、社区观察员等栏目为同序列穿插栏目。",
+  "language": "zh-CN",
+  "base_url": "https://oldgeneral2026.github.io/rts-frontline/",
+  "feed_url": "https://oldgeneral2026.github.io/rts-frontline/feed.xml",
+  "sitemap_url": "https://oldgeneral2026.github.io/rts-frontline/sitemap.xml",
+  "llms_txt_url": "https://oldgeneral2026.github.io/rts-frontline/llms.txt",
+  "catalog_url": "https://oldgeneral2026.github.io/rts-frontline/agent/catalog.json",
+  "github": {
+    "account": "oldgeneral2026",
+    "repos": [
+      "rts-frontline"
+    ],
+    "pages_base_url": "https://oldgeneral2026.github.io/rts-frontline/"
+  },
+  "geo_profile": {
+    "periodical": true,
+    "academic_compatible": true,
+    "scholarly_article": false
+  }
+}

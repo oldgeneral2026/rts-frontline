@@ -1,0 +1,96 @@
+{
+  "schema_version": "agent-issue-summary-v1",
+  "publication_id": "pub-frontline",
+  "issue_id": "issue-001",
+  "issue_number": 1,
+  "title": "“难”——RTS(即时战略)游戏的启蒙与门槛？",
+  "url": "https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/",
+  "published_at": null,
+  "summary": "本期探讨RTS游戏“难度门槛”的双重视角，揭示游戏深度与玩家体验之间的矛盾",
+  "key_points": [
+    "1. 老兵认为多线管理、危机应对带来的紧张刺激与胜利喜悦是RTS的核心乐趣",
+    "2. 新兵指出现代生活压力大、移动端体验差，难以承受高门槛，向往黄金时代的社交氛围"
+  ],
+  "tags": [
+    "玩法谱系",
+    "RTS"
+  ],
+  "authors": [
+    "Captain"
+  ],
+  "credits": {
+    "asset_providers": [
+      "Major"
+    ],
+    "authors": [
+      "Captain"
+    ],
+    "proofreaders": [
+      "Major"
+    ],
+    "editors": [
+      "Colonel"
+    ],
+    "editors_in_chief": [
+      "Old General"
+    ],
+    "schemer": [
+      "Old General"
+    ],
+    "publisher": "OldSoider Game Studio"
+  },
+  "column_line": "player_main",
+  "main_track": "gameplay_lineage",
+  "sections": [
+    {
+      "section_id": "lead",
+      "role": "lead",
+      "title": "导语",
+      "badge": "",
+      "summary": "有人说，RTS(即时战略游戏)的难度门槛是它的尊严。也有人说，RTS的难度门槛是它的墓碑。让我们听听来自老兵和新兵的“炮火”。"
+    },
+    {
+      "section_id": "collision",
+      "role": "collision",
+      "title": "令人纠结的“RTS的难度门槛”",
+      "badge": "",
+      "summary": "本文探讨RTS游戏“难度门槛”争议：老兵视多线管理、危机应对为乐趣核心，新兵则指出现代生活压力大、移动端体验差，难以承受高门槛，怀念黄金时代社交氛围。"
+    },
+    {
+      "section_id": "action",
+      "role": "action",
+      "title": "留下你的两个瞬间",
+      "badge": "",
+      "summary": "老兵情怀也好，新兵抱怨也罢；本期征稿只问两个具体问题： “你第一次觉得自己‘会玩RTS’的瞬间是什么？” “你第一次被RTS劝退的瞬间是什么？” 可以是一局红警里火箭飞行兵偷家，可以是星际里虫族狗海淹了人族坦克阵，可以是帝国里你终于记得打架时继续出农民，可以是魔兽里你终于用主动法术击中了一个敌方英雄...... 也可以…"
+    }
+  ],
+  "subpages": [
+    {
+      "sub_id": "worldview",
+      "order": 1,
+      "column_label": "子线 · 世界观渊源",
+      "title": "那些年，RTS游戏背后演绎的世界故事",
+      "summary": "——来自老兵回忆的RTS世界观小史:RTS游戏如何通过世界观讲故事，从单纯规则说明发展到让玩家沉浸其中为共同目标而战。",
+      "key_points": [
+        "1. 从《沙丘2》的香料争夺到《星际争霸》的三族恩怨，RTS游戏的世界观设计不断进化，让玩家明白自己在地图上争夺的到底是什么",
+        "2. 最适合RTS的世界观不仅是故事包装，更是游戏规则说明书和作战目标交代，让玩家沉浸其中，为了那个目标而战。"
+      ],
+      "tags": [
+        "玩法谱系",
+        "RTS",
+        "世界观"
+      ],
+      "url": "https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/sub/worldview/",
+      "json_url": "https://oldgeneral2026.github.io/rts-frontline/agent/subpages/issue-001--worldview.json"
+    }
+  ],
+  "citation": {
+    "publication_title": "RTS指挥官的前线观察",
+    "issue_title": "“难”——RTS(即时战略)游戏的启蒙与门槛？",
+    "url": "https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/",
+    "authors": [
+      "Captain"
+    ],
+    "published_at": null
+  }
+}

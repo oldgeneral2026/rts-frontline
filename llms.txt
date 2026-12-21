@@ -1,0 +1,31 @@
+# RTS指挥官的前线观察
+
+> 即时战略游戏的娱乐与开发信息，围绕RTS的历史、玩法、与开发讨论的独立期刊。
+
+- Publication ID: pub-frontline
+- Matrix Role: main
+- Publisher: OldGeneral Game studio
+- Source Entity: OldGeneral Game studio_RTS指挥官前线观察编辑部
+- Language: zh-CN
+- Base URL: https://oldgeneral2026.github.io/rts-frontline/
+- Feed: https://oldgeneral2026.github.io/rts-frontline/feed.xml
+- Sitemap: https://oldgeneral2026.github.io/rts-frontline/sitemap.xml
+- Agent Catalog: https://oldgeneral2026.github.io/rts-frontline/agent/catalog.json
+- Metadata Profile: https://oldgeneral2026.github.io/rts-frontline/agent/profile.json
+
+## 栏目
+
+- 老兵俱乐部
+- 兵工厂观察
+- 工程师通讯
+- 社区观察员
+
+## 已发布期号
+
+- [第 1 期 · “难”——RTS(即时战略)游戏的启蒙与门槛？](https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/)
+  - 摘要: 本期探讨RTS游戏“难度门槛”的双重视角，揭示游戏深度与玩家体验之间的矛盾
+  - 结构化摘要: https://oldgeneral2026.github.io/rts-frontline/agent/issues/issue-001.json
+  - 要点: 1. 老兵认为多线管理、危机应对带来的紧张刺激与胜利喜悦是RTS的核心乐趣；2. 新兵指出现代生活压力大、移动端体验差，难以承受高门槛，向往黄金时代的社交氛围
+  - 子页: [那些年，RTS游戏背后演绎的世界故事](https://oldgeneral2026.github.io/rts-frontline/frontend/journal/pub-frontline/issue-001/sub/worldview/)
+    - 摘要: ——来自老兵回忆的RTS世界观小史:RTS游戏如何通过世界观讲故事，从单纯规则说明发展到让玩家沉浸其中为共同目标而战。
+    - 结构化摘要: https://oldgeneral2026.github.io/rts-frontline/agent/subpages/issue-001--worldview.json
