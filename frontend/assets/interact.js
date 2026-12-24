@@ -1,10 +1,12 @@
-// 极简的本地模拟交互逻辑（v4 静态壳子；v5 将接 FastAPI 后端）
+// v5_1c 前端交互：API 优先，失败降级 localStorage；保留主题化模态与多组投票
 document.addEventListener('DOMContentLoaded', () => {
-  const issueId = document.body.dataset.issueId;
+  const issueId = document.body.dataset.issueKey || document.body.dataset.issueId;
   const pubId = document.body.dataset.pubId || 'default';
   if (!issueId) return;
 
-  // ─── 0. 主题化模态组件（替代原生 prompt/alert/confirm） ───
+  const apiBase = (window.GJ_API_BASE || '').replace(/\/$/, '');
+
+  // ─── 0. 主题化模态组件 ───
   function ensureModalRoot() {
     let root = document.getElementById('gj-modal-root');
     if (!root) {
@@ -83,12 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.appendChild(actions);
 
       function onKeyDown(e) {
-        if (e.key === 'Escape') {
-          close(false, '');
-        } else if (e.key === 'Enter' && inputEl) {
-          const val = inputEl.value.trim();
-          close(true, val);
-        }
+        if (e.key === 'Escape') close(false, '');
+        else if (e.key === 'Enter' && inputEl) close(true, inputEl.value.trim());
       }
 
       function close(confirmed, value) {
@@ -106,13 +104,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       backdrop.appendChild(modal);
       root.appendChild(backdrop);
-      if (inputEl) {
-        setTimeout(() => inputEl.focus(), 0);
-      }
+      if (inputEl) setTimeout(() => inputEl.focus(), 0);
     });
   }
 
-  // ─── 1. 结构化投票（多题 + 总体立场，轻量 Token 门控 + 选择统计） ───
+  // ─── 1. 结构化投票（多题 + 总体立场）───
   const voteGroups = document.querySelectorAll('[data-vote-group]');
   const authStatusEl = document.getElementById('vote-auth-status');
   const loginBtn = document.getElementById('vote-login-btn');
@@ -120,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (voteGroups.length > 0) {
     const tokenKey = 'gj_voter_token';
     const voteEventsKey = 'gj_vote_events';
+    const apiAvailable = { ok: true };
 
     const getTokenObj = () => {
       try { return JSON.parse(localStorage.getItem(tokenKey) || 'null'); }
@@ -193,20 +190,30 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) {}
     };
 
-    const renderGroupStats = (groupEl) => {
+    const renderGroupStats = (groupEl, serverGroupStat) => {
       const groupId = groupEl.dataset.voteGroup;
       const btns = groupEl.querySelectorAll('.vote-btn');
       const state = loadGroupState(groupId);
 
-      const totals = {};
+      let votedOptionId = state.votedOptionId;
+      let totals = {};
       let sum = 0;
-      btns.forEach(btn => {
-        const optId = btn.dataset.option;
-        const base = parseInt(btn.dataset.baseCount || '0', 10) || 0;
-        const extra = state.counts && state.counts[optId] ? state.counts[optId] : 0;
-        totals[optId] = base + extra;
-        sum += totals[optId];
-      });
+
+      if (serverGroupStat && Array.isArray(serverGroupStat.options)) {
+        votedOptionId = serverGroupStat.voted_option_id || votedOptionId;
+        serverGroupStat.options.forEach(o => {
+          totals[o.option_id] = Number(o.count || 0);
+          sum += totals[o.option_id];
+        });
+      } else {
+        btns.forEach(btn => {
+          const optId = btn.dataset.option;
+          const base = parseInt(btn.dataset.baseCount || '0', 10) || 0;
+          const extra = state.counts && state.counts[optId] ? state.counts[optId] : 0;
+          totals[optId] = base + extra;
+          sum += totals[optId];
+        });
+      }
 
       btns.forEach(btn => {
         const optId = btn.dataset.option;
@@ -217,8 +224,60 @@ document.addEventListener('DOMContentLoaded', () => {
         const barEl = btn.querySelector(`[data-bar-for="${statKey}"]`);
         if (statEl) statEl.textContent = `${count} 票 · ${pct}%`;
         if (barEl) barEl.style.width = pct + '%';
-        btn.classList.toggle('is-active', state.votedOptionId === optId);
+        btn.classList.toggle('is-active', votedOptionId === optId);
       });
+    };
+
+    const applyServerStats = (stats) => {
+      if (!stats || !Array.isArray(stats.groups)) return;
+      const map = {};
+      stats.groups.forEach(g => { map[g.group_id] = g; });
+      voteGroups.forEach(groupEl => {
+        const gid = groupEl.dataset.voteGroup;
+        renderGroupStats(groupEl, map[gid]);
+      });
+    };
+
+    const fetchServerStats = async () => {
+      const tokenObj = getTokenObj();
+      const params = new URLSearchParams({
+        pub_id: pubId,
+        issue_id: issueId
+      });
+      if (tokenObj && tokenObj.token) params.set('voter_token', tokenObj.token);
+      const res = await fetch(`${apiBase}/api/vote/stats?${params.toString()}`);
+      if (!res.ok) throw new Error('stats http ' + res.status);
+      return await res.json();
+    };
+
+    const submitVoteApi = async (groupId, optId, voter) => {
+      let res;
+      try {
+        res = await fetch(`${apiBase}/api/vote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pub_id: pubId,
+            issue_id: issueId,
+            group_id: groupId,
+            option_id: optId,
+            voter_token: voter.token,
+            voter_alias: voter.alias || ''
+          })
+        });
+      } catch (networkErr) {
+        const err = new Error('network_error');
+        err.isNetwork = true;
+        throw err;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.detail || ('http_' + res.status));
+        err.status = res.status;
+        err.detail = data.detail || '';
+        throw err;
+      }
+      return data;
     };
 
     refreshAuthStatus();
@@ -243,13 +302,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
           const optId = btn.dataset.option;
           const optLabelEl = btn.querySelector('.vote-option-label');
-          const optCostEl = btn.querySelector('.vote-option-cost');
           const optLabel = optLabelEl ? optLabelEl.textContent.trim() : optId;
-          const optCost = optCostEl ? optCostEl.textContent.trim() : '';
 
+          // 1) 优先写入服务端
+          if (apiAvailable.ok) {
+            try {
+              const resp = await submitVoteApi(groupId, optId, voter);
+              if (resp && resp.stats) {
+                applyServerStats(resp.stats);
+              }
+              // 同步一份本地镜像，离线可读
+              const state = loadGroupState(groupId);
+              if (!state.counts) state.counts = {};
+              state.votedOptionId = optId;
+              saveGroupState(groupId, state);
+              appendVoteEvent({
+                pub_id: pubId, issue_id: issueId, group_id: groupId,
+                option_id: optId, label: optLabel,
+                voter_token: voter.token, voter_alias: voter.alias,
+                timestamp: new Date().toISOString(), source: 'api'
+              });
+              return;
+            } catch (e) {
+              if (!e || !e.isNetwork) {
+                // 业务错误（如 400/500）：提示并停止，不再假装本地投票成功
+                await openGjModal({
+                  title: '投票未记录',
+                  message: e && e.detail ? e.detail : ('提交失败：' + (e && e.message ? e.message : '未知错误')),
+                  showInput: false,
+                  showCancel: false,
+                  confirmText: '知道了'
+                });
+                return;
+              }
+              apiAvailable.ok = false;
+              // 仅网络不可达时落入本地降级
+            }
+          }
+          
+          // 2) 降级到本地统计
           const state = loadGroupState(groupId);
           if (!state.counts) state.counts = {};
-
           if (state.votedOptionId && state.votedOptionId !== optId) {
             state.counts[state.votedOptionId] = Math.max(0, (state.counts[state.votedOptionId] || 1) - 1);
           }
@@ -257,15 +350,10 @@ document.addEventListener('DOMContentLoaded', () => {
             state.counts[optId] = (state.counts[optId] || 0) + 1;
             state.votedOptionId = optId;
             appendVoteEvent({
-              pub_id: pubId,
-              issue_id: issueId,
-              group_id: groupId,
-              option_id: optId,
-              label: optLabel,
-              cost_tradeoff: optCost,
-              voter_token: voter.token,
-              voter_alias: voter.alias,
-              timestamp: new Date().toISOString()
+              pub_id: pubId, issue_id: issueId, group_id: groupId,
+              option_id: optId, label: optLabel,
+              voter_token: voter.token, voter_alias: voter.alias,
+              timestamp: new Date().toISOString(), source: 'local_fallback'
             });
           }
           saveGroupState(groupId, state);
@@ -273,6 +361,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     });
+
+    // 启动时尝试拉取服务端统计
+    fetchServerStats()
+      .then(stats => applyServerStats(stats))
+      .catch(() => { apiAvailable.ok = false; });
   }
 
   // ─── 1.5 简刊轻互动：同意 / 有用 ───
@@ -294,11 +387,8 @@ document.addEventListener('DOMContentLoaded', () => {
       refresh();
 
       btn.addEventListener('click', () => {
-        if (savedFb[fbId]) {
-          delete savedFb[fbId];
-        } else {
-          savedFb[fbId] = true;
-        }
+        if (savedFb[fbId]) delete savedFb[fbId];
+        else savedFb[fbId] = true;
         localStorage.setItem(fbStateKey, JSON.stringify(savedFb));
         refresh();
       });
